@@ -53,7 +53,6 @@ def generate_launch_description():
     rviz_node = Node(
         package="rviz2",
         executable="rviz2",
-        name="rviz2",
         output="log",
         arguments=["-d", rviz_config_file],
         parameters=[
@@ -79,13 +78,21 @@ def generate_launch_description():
         name="static_transform_publisher",
         output="log",
         arguments=[
+            "--x",
             "0.04",
+            "--y",
             "0.0",
+            "--z",
             "0.04",
+            "--yaw",
             "0.0",
+            "--pitch",
             "0.0",
+            "--roll",
             "0.0",
+            "--frame-id",
             "panda_hand",
+            "--child-frame-id",
             "sim_camera",
         ],
     )
@@ -108,7 +115,10 @@ def generate_launch_description():
     ros2_control_node = Node(
         package="controller_manager",
         executable="ros2_control_node",
-        parameters=[moveit_config.robot_description, ros2_controllers_path],
+        parameters=[ros2_controllers_path],
+        remappings=[
+            ("/controller_manager/robot_description", "/robot_description"),
+        ],
         output="screen",
     )
 
