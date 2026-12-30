@@ -4,9 +4,11 @@
 reviews:
   profile: chill
   # Request changes for blocking findings and automatically approve on GitHub
-  # once all required review threads are resolved and the latest commit is reviewed.
+  # once all required review threads are resolved, the latest commit is reviewed,
+  # and the assessed merge risk is at most "low".
   auto_approvals:
     enabled: true
+    max_merge_risk: low
   auto_review:
     enabled: true
     # Each push to a reviewed PR gets an incremental review of the new commits.
